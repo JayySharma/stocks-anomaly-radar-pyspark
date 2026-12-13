@@ -1,0 +1,8 @@
+# Anomaly thresholds (CLAUDE.md §3). Defaults match CLAUDE.md;
+# override here, never in code.
+price_zscore_threshold: 3.0
+volume_spike_threshold: 2.5
+
+# Ingestion settings
+lookback_days: 240   # enough history for the 24-bar rolling window
+interval: "1d"

@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+.venv-app/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Raw data is regenerated on every run and never committed.
+# data/gold/ stays tracked so GitHub Actions can publish artifacts
+# for Streamlit Community Cloud.
+data/raw/
+
+# Spark local-mode litter
+derby.log
+metastore_db/
+spark-warehouse/
+
+# OS / editor
+.DS_Store
+Thumbs.db

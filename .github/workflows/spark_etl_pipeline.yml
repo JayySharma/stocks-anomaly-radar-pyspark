@@ -1,0 +1,59 @@
+name: Spark ETL Pipeline
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 10:30 UTC = 16:00 IST, one hour after the NSE close (15:30 IST), Mon-Fri.
+    - cron: "30 10 * * 1-5"
+    # 21:30 UTC = 16:30 ET (EST), thirty minutes after the US close (16:00 ET), Mon-Fri.
+    # During EDT (Mar-Nov) this runs at 17:30 ET; still safely after the close.
+    - cron: "30 21 * * 1-5"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spark-etl-pipeline
+  cancel-in-progress: false
+
+jobs:
+  run-etl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17 (required by PySpark 4.x)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-etl.txt
+
+      - name: Install ETL dependencies
+        run: pip install -r requirements-etl.txt
+
+      - name: Run Spark ETL
+        run: python src/spark_processor.py
+
+      - name: Commit refreshed gold artifacts
+        # data/gold/ is tracked in git (CLAUDE.md) so Streamlit Community
+        # Cloud redeploys from the repo with fresh data. [skip ci] keeps
+        # this data commit from re-triggering CI.
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/gold
+          if git diff --cached --quiet; then
+            echo "No gold artifact changes to commit."
+          else
+            git commit -m "chore(data): refresh gold artifacts [skip ci]"
+            git push
+          fi

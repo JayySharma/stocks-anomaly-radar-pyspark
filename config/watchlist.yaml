@@ -1,0 +1,16 @@
+# Tracked universe (CLAUDE.md §1).
+# Market and currency are derived from the ticker suffix by
+# src/ingest.py::classify_symbol — never duplicated here.
+symbols:
+  # India (NSE)
+  - RELIANCE.NS
+  - TCS.NS
+  - HDFCBANK.NS
+  - INFY.NS
+  - ICICIBANK.NS
+  # US
+  - AAPL
+  - MSFT
+  - NVDA
+  - GOOGL
+  - AMZN
