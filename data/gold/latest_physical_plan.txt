@@ -2,7 +2,7 @@ AdaptiveSparkPlan isFinalPlan=false
 +- InMemoryTableScan [market#1, symbol#0, currency#2, event_ts#3, close#7, volume#8L, zscore#25, volume_ratio#26, risk_score#30, is_price_anomaly#27, is_volume_anomaly#28, run_ts#31]
       +- InMemoryRelation [market#1, symbol#0, currency#2, event_ts#3, close#7, volume#8L, zscore#25, volume_ratio#26, risk_score#30, is_price_anomaly#27, is_volume_anomaly#28, run_ts#31], StorageLevel(disk, memory, deserialized, 1 replicas)
             +- AdaptiveSparkPlan isFinalPlan=false
-               +- Project [market#1, symbol#0, currency#2, event_ts#3, close#7, volume#8L, zscore#25, volume_ratio#26, pythonUDF0#32 AS risk_score#30, (abs(zscore#25) >= 3.0) AS is_price_anomaly#27, coalesce((volume_ratio#26 >= 2.5), false) AS is_volume_anomaly#28, 2026-12-25 17:19:49 AS run_ts#31]
+               +- Project [market#1, symbol#0, currency#2, event_ts#3, close#7, volume#8L, zscore#25, volume_ratio#26, pythonUDF0#32 AS risk_score#30, (abs(zscore#25) >= 3.0) AS is_price_anomaly#27, coalesce((volume_ratio#26 >= 2.5), false) AS is_volume_anomaly#28, 2026-12-26 01:32:45 AS run_ts#31]
                   +- ArrowEvalPython [composite_risk_score(zscore#25, volume_ratio#26)#29], [pythonUDF0#32], 200
                      +- Project [symbol#0, market#1, currency#2, event_ts#3, close#7, volume#8L, CASE WHEN (std_close#13 > 0.0) THEN ((close#7 - mean_close#11) / std_close#13) ELSE 0.0 END AS zscore#25, CASE WHEN (mean_volume#23 > 0.0) THEN (cast(volume#8L as double) / mean_volume#23) END AS volume_ratio#26]
                         +- Filter (prior_bars#9L = 24)
